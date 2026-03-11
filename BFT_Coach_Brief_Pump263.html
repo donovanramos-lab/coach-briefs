@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>BFT Coach Brief — Pump 263</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   CONTENT — EDIT EVERYTHING HERE, DON'T TOUCH BELOW THE LINE
+   ============================================================ */
+
+const SESSION = {
+  classType:   "Glycolytic",
+  title:       "PUMP",
+  progression: "1 of 4",
+  sessionNum:  "Pump 263",
+  date:        "18 Mar 2026",
+  talkTime:    "4 min 40 sec",
+  maxMembers:  "36 members",
+
+  oneThing: "Quality over load — sustained tension and controlled tempo are the goal, not how heavy you go.",
+
+  beats: [
+    {
+      tag:  "Open — Set the Purpose",
+      text: `"Today is PUMP — lower body bias. <strong>This is about building muscle endurance and blood flow through time under tension.</strong> The weight should feel challenging but never compromise your form. If technique breaks down, the load is too heavy."`
+    },
+    {
+      tag:  "Middle — Explain the Format",
+      text: `"Screens 1 and 3 are super sets — you'll start on one exercise for 35 seconds, rest 30 seconds, move to the second exercise for 35 seconds, then repeat. <strong>6 sets total, 3 on each exercise.</strong> Then 70 seconds to rotate to the next zone."
+        <br><br>
+        "Screen 2 is our <strong>Strength Theme Screen</strong> today — focus is on Familiarisation. You'll work in pairs on one exercise at a time. <strong>3 sets of 2 minutes</strong>, with whatever time you have left in the 2 minutes as your rest. 60 seconds to move to the second exercise, then repeat."`
+    },
+    {
+      tag:  "Close — Set the Standard",
+      text: `"<strong>Smooth, controlled, deliberate.</strong> Every rep counts. Don't rush, don't go heavier than you can handle. Let's go."`
+    }
+  ],
+
+  timing: [
+    {
+      group: "Screens 1 & 3", format: "Individual",
+      chips: [
+        { label: "Work",  value: "35s", sub: "on" },
+        { label: "Rest",  value: "30s", sub: "off" },
+        { label: "Sets",  value: "6",   sub: "total (3 each)" }
+      ]
+    },
+    {
+      group: "Screen 2", format: "Paired",
+      chips: [
+        { label: "Work",   value: "2 min", sub: "per set" },
+        { label: "Sets",   value: "3",     sub: "per exercise" },
+        { label: "Change", value: "60s",   sub: "to next exercise" }
+      ]
+    },
+    {
+      group: "All Zones",
+      chips: [
+        { label: "Zone Change", value: "70s", sub: "transition" }
+      ]
+    }
+  ],
+
+  /* HR legend — matches the colour blocks on screenshot B per set
+     Screens 1 & 3: light blue / dark blue alternating across 6 sets
+     Screen 2: dark blue across all reps (strength focus, lower HR) */
+  hrLegend: [
+    { label: "Screens 1 & 3", pct: "Set 1: 60–69% · Sets 2–6: 70–79%", color: "#1D4ED8", abbr: "L1→L2" },
+    { label: "Screen 2",      pct: "70–79%",           color: "#1D4ED8", abbr: "L2"    }
+  ],
+
+  /* Colour codes: lb=light blue(60-69%), db=dark blue(70-79%), pur=purple(80-89%), org=orange(90%+)
+     Screen 2 uses REPS not SECS — note that in the exercise name if helpful */
+  screens: [
+    {
+      label: "Screen 1",
+      note: "Super Set · 35s on / 30s off · 6 sets (3 each)",
+      exercises: [
+        { name: "DB Sumo Squat ↑↓",        sets: ["lb","db","db","db","db","db"] },
+        { name: "BB Goodmorning ↓",         sets: ["lb","db","db","db","db","db"] },
+        { name: "Powerbag Alt Side Lunge",  sets: ["lb","db","db","db","db","db"] },
+        { name: "Calf Raise Off Step",      sets: ["lb","db","db","db","db","db"] }
+      ]
+    },
+    {
+      label: "Screen 2",
+      note: "Strength Theme Screen · 3 sets × 2 min · 8 reps per set",
+      exercises: [
+        { name: "BB Sumo Deadlift ↑↓  (8 reps)", sets: ["db","db","db","db","db","db"] },
+        { name: "BB Back Squat ↑↓  (8 reps)",    sets: ["db","db","db","db","db","db"] }
+      ]
+    },
+    {
+      label: "Screen 3",
+      note: "Super Set · 35s on / 30s off · 6 sets (3 each)",
+      exercises: [
+        { name: "TRX alt Leg Hamstring Curl Flexed Hip", sets: ["lb","db","db","db","db","db"] },
+        { name: "DB Bench Step Up alt Legs",             sets: ["lb","db","db","db","db","db"] },
+        { name: "KB Deadlift ↑↓",                        sets: ["lb","db","db","db","db","db"] },
+        { name: "Plate Curtsy Squat",                    sets: ["lb","db","db","db","db","db"] }
+      ]
+    }
+  ],
+
+  watchFor: [
+    {
+      title: "Load too heavy on Screen 2",
+      text:  `Screen 2 is Familiarisation — it's about learning the movement, not testing limits. Watch for <strong>lumbar rounding on the Sumo Deadlift</strong> and <strong>depth issues on the Back Squat</strong>. If technique is breaking down, the load is too heavy. Cue it early.`
+    },
+    {
+      title: "Members rushing reps on Screens 1 & 3",
+      text:  `The 35 second sets are designed for <strong>sustained tension, not racing through reps</strong>. Watch for momentum-driven squats and shortened range on the calf raise. Cue: "slow the eccentric down — own every rep."`
+    }
+  ],
+
+  prospectScript: `<strong>"This is our PUMP session — think of it as strength-based but focused on muscle endurance."</strong> "The weights won't be super heavy, but you'll feel the burn from the sustained effort. <strong>Just focus on moving well and I'll help you find the right weight.</strong> Every exercise has a modification so don't worry if something feels tricky."`,
+
+  zoningAndPairing: {
+    general:   "Members should be paired with others who are of similar fitness level.",
+    prospect:  "Prospects should be paired with members who are good movers."
+  },
+
+  /* Add one entry per exercise that needs a coach note. Leave the array empty [] if none. */
+  exerciseNotes: [
+    { name: "BB Goodmorning", note: "Use Class Bars." },
+    { name: "Calf Raise Off Step", note: "Members can use the S-drive or Wall as support." }
+  ],
+
+  sezzSays: `Session: Pump (LB) 263 — Progression &amp; changes: 1/4
+
+This session consists of three zones, with screens 1 and 3 operating under the same timing structure and screen 2 acting as the strength theme screen. Screen 1 combines the KB sumo squat to drive lower-body blood flow while reinforcing controlled sagittal plane mechanics under moderate fatigue. For the KB sumo squat, coaches should prioritise stance width, foot orientation, even foot pressure and a tall torso with knees tracking in line with toes. The kettlebell should remain close to the body with smooth transitions between reps.
+
+Screen 2 serves as the strength focus of the session, pairing the BB Sumo Deadlift with the BB Back Squat to challenge posterior chain control and trunk stability under load. The purpose of this screen is movement education and positional awareness within a strength themed screen. Whilst the Back Squat is a significant fatigue-inducing movement, the Sumo Deadlift takes a little bit of pressure off the spine as it doesn't include the compressive load that the BB has in the back squat. There is less shearing force with the Sumo Deadlift compared with a conventional one, and this movement is more so about complementing our Back Squat, rather than it being a true main lift. The approach to the Sumo should be exactly that, focusing on technique and efficient movement, rather than loading heavy and risking compromising form.
+
+Screen 3 has the TRX Hamstring Curl and KB deadlift to reinforce posterior chain engagement and trunk stability. The purpose of this screen is to balance anterior dominant work from earlier in the session and improve scapular control under fatigue. For the KB deadlift, coaches should emphasise level hips and shoulders, neutral spine and controlled tempo, ensuring the kettlebells remains close to the leg with no visible lateral shift due to independent weights.
+
+Across all screens, coaches should reinforce consistent breathing and bracing strategies, smooth repetition speed and quality movement under fatigue. The success of PUMP is defined by sustained muscular tension and technical consistency rather than external load.`,
+
+  /* Paste your Google Drive share link below (File → Share → Anyone with link → Copy link) */
+  video: {
+    url:   "https://drive.google.com/file/d/YOUR_FILE_ID/view",
+    title: "Talk Time Walkthrough — Pump 263"
+  },
+
+  /* Screen recording of exercises — one link per screen tab.
+     Set url to "" to hide the video card for that screen. */
+  screenRecordings: [
+    { url: "https://drive.google.com/file/d/YOUR_FILE_ID/view", label: "Screen Recording" },
+    { url: "https://drive.google.com/file/d/YOUR_FILE_ID/view", label: "Screen Recording" },
+    { url: "https://drive.google.com/file/d/YOUR_FILE_ID/view", label: "Screen Recording" }
+  ],
+
+  /* Movement Prep — set to null to hide the section entirely.
+     When present, add a video url + screens array (same structure as main screens but
+     with target strings instead of HR sets). */
+  movementPrep: null
+
+  /* Example when active:
+  movementPrep: {
+    duration: "7 min",
+    note: "2 min per screen · 30 sec rotate · 30 sec before main session starts",
+    video: { url: "https://drive.google.com/file/d/YOUR_FILE_ID/view", title: "Movement Prep Walkthrough" },
+    screens: [
+      {
+        label: "Screen 1",
+        exercises: [
+          { name: "Exercise Name", target: "4 ES" },
+          { name: "Exercise Name", target: "30 SECS" }
+        ]
+      }
+    ]
+  }
+  */
+};
+
+/* ============================================================
+   END OF CONTENT — DO NOT EDIT BELOW THIS LINE
+   ============================================================ */
+</script>
+
+<style>
+  :root {
+    --bft-teal:#009DA3;       /* slightly deeper teal for contrast on white */
+    --bft-teal-light:#E6F9FA;
+    --bg:#F5F6F7;
+    --surface:#FFFFFF;
+    --border:#DCDFE3;
+    --text:#111827;
+    --muted:#6B7280;
+    --hero-bg:#0D1F2D;
+    --accent-orange:#C94F00;  /* darkened for WCAG AA on white */
+    --accent-green:#1A7A3A;   /* darkened for WCAG AA on white */
+    --accent-red:#B91C1C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;line-height:1.5;max-width:430px;margin:0 auto;min-height:100vh}
+
+  /* HEADER */
+  .header{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100}
+  .header-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+  .bft-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;letter-spacing:.05em;color:var(--bft-teal)}
+  .session-pill{background:var(--bft-teal);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:20px}
+  .read-time{font-size:11px;color:var(--muted)}
+
+  /* HERO — stays dark, it's a deliberate contrast anchor */
+  .hero{background:var(--hero-bg);padding:20px 16px 24px;border-bottom:3px solid var(--bft-teal);position:relative;overflow:hidden}
+  .hero-bg{position:absolute;right:-8px;top:-8px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:90px;color:rgba(255,255,255,.04);pointer-events:none;line-height:1}
+  .class-type-tag{display:inline-flex;align-items:center;gap:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
+  .class-type-tag span{width:6px;height:6px;background:var(--bft-teal);border-radius:50%}
+  .hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:44px;line-height:1;text-transform:uppercase;color:#fff;margin-bottom:4px}
+  .hero h1 em{color:#2DDDE4;font-style:normal}
+  .session-meta{display:flex;gap:16px;margin-top:14px;flex-wrap:wrap}
+  .meta-item{display:flex;flex-direction:column;gap:1px}
+  .meta-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.45)}
+  .meta-value{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:#fff}
+
+  /* ONE THING */
+  .one-thing{background:var(--bft-teal);padding:16px;display:flex;align-items:flex-start;gap:12px}
+  .ot-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+  .ot-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:3px}
+  .ot-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:19px;line-height:1.2;color:#fff}
+
+  /* SECTIONS */
+  .section{padding:20px 16px;border-bottom:1px solid var(--border);background:#fff}
+  .section:nth-child(odd){background:var(--surface)}
+  .section-header{display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer;user-select:none}
+  .section-icon{font-size:18px;width:34px;height:34px;background:var(--bg);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.05em;color:var(--text);flex:1}
+  .chevron{color:var(--muted);font-size:16px;transition:transform .25s ease}
+  .section-body{overflow:hidden;transition:max-height .35s ease,opacity .25s ease;max-height:3000px;opacity:1}
+  .section-body.collapsed{max-height:0;opacity:0}
+  .chevron.collapsed{transform:rotate(-90deg)}
+
+  /* BEATS */
+  .beats-list{display:flex;flex-direction:column;gap:10px}
+  .beat{background:var(--bg);border-radius:10px;padding:14px;border-left:3px solid var(--bft-teal);position:relative}
+  .beat-num{position:absolute;top:8px;right:12px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:rgba(0,0,0,.06);line-height:1}
+  .beat-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--bft-teal);margin-bottom:5px}
+  .beat-text{font-size:14px;line-height:1.55;color:var(--text)}
+  .beat-text strong{color:#000}
+
+  /* TIMING */
+  .timing-groups{display:flex;flex-direction:column;gap:12px}
+  .timing-group-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .timing-group-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .timing-format-badge{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:2px 7px;border-radius:20px}
+  .timing-format-badge--individual{background:#DBEAFE;color:#1D4ED8}
+  .timing-format-badge--paired{background:#EDE9FE;color:#6D28D9}
+  .timing-strip{display:flex;gap:8px;flex-wrap:wrap}
+  .timing-chip{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;text-align:center;min-width:80px;flex:1}
+  .tc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+  .tc-value{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:var(--bft-teal);line-height:1}
+  .tc-sub{font-size:10px;color:var(--muted);margin-top:2px}
+
+  /* SUB-SECTIONS (inside Session Details) */
+  .sub-section{padding:14px 0;border-bottom:1px solid var(--border)}
+  .sub-section:last-child{border-bottom:none;padding-bottom:0}
+  .sub-section-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;user-select:none}
+  .sub-section-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--text);flex:1}
+  .sub-chevron{color:var(--muted);font-size:14px;transition:transform .25s ease}
+  .sub-chevron.collapsed{transform:rotate(-90deg)}
+  .sub-body{overflow:hidden;transition:max-height .35s ease,opacity .25s ease;max-height:3000px;opacity:1}
+  .sub-body.collapsed{max-height:0;opacity:0}
+
+  /* HR LEGEND */
+  .hr-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .hr-legend-item{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+  .hr-swatch{width:28px;height:20px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff;letter-spacing:.02em}
+  .hr-legend-label{font-size:12px;font-weight:700;color:var(--text)}
+  .hr-legend-pct{font-size:11px;color:var(--muted)}
+
+  /* ZONE TABS */
+  .zone-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+  .zone-tabs::-webkit-scrollbar{display:none}
+  .zone-tab{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);color:var(--muted);background:transparent;cursor:pointer;flex-shrink:0;transition:all .2s}
+  .zone-tab.active{background:var(--bft-teal);border-color:var(--bft-teal);color:#fff}
+  .zone-panel{display:none}
+  .zone-panel.active{display:block}
+  .screen-note{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-bottom:10px;padding:6px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;text-align:center}
+
+  /* EXERCISE ROWS — colour-blind safe: colour + text label badge */
+  .exercise-list{display:flex;flex-direction:column;gap:6px}
+  .exercise-row{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+  .ex-name{font-size:13px;font-weight:600;color:var(--text);flex:1}
+  .ex-hr-blocks{display:flex;gap:3px;flex-shrink:0;align-items:center}
+  /* Each block is colour + a 1-2 letter label for colour blindness */
+  .hr-block{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;color:#fff;letter-spacing:0;border:1.5px solid transparent}
+
+  /* WATCH FOR */
+  .watch-box{background:#FFF7F4;border:1.5px solid #FBBEA6;border-radius:10px;padding:14px;display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+  .watch-box:last-child{margin-bottom:0}
+  .watch-icon{font-size:20px;flex-shrink:0}
+  .watch-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;color:var(--accent-orange);margin-bottom:5px}
+  .watch-text{font-size:14px;line-height:1.5;color:var(--text)}
+  .watch-text strong{color:#000}
+
+  /* PROSPECT */
+  .prospect-box{background:#F0FAF3;border:1.5px solid #86EFAC;border-radius:10px;padding:14px}
+  .prospect-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-green);margin-bottom:8px}
+  .prospect-script{font-size:14px;line-height:1.6;color:var(--text);font-style:italic}
+  .prospect-script strong{font-style:normal;color:var(--accent-green)}
+
+  /* ZONING */
+  .zoning-block{display:flex;flex-direction:column;gap:10px}
+  .zoning-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px}
+  .zoning-card-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--bft-teal);margin-bottom:6px}
+  .zoning-card-text{font-size:14px;line-height:1.55;color:var(--text)}
+
+  .zoning-card--prospect{background:#F0FAF3;border:1px solid #86EFAC}
+  .zoning-card--prospect .zoning-card-label{color:var(--accent-green)}
+  .prospect-script{font-size:14px;line-height:1.6;color:var(--text);font-style:italic}
+  .prospect-script strong{font-style:normal;color:var(--accent-green)}
+
+  /* EXERCISE NOTES */
+  .ex-notes-subheader{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--text);margin-top:16px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .ex-notes-list{display:flex;flex-direction:column;gap:8px}
+  .ex-note-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:3px solid var(--bft-teal)}
+  .ex-note-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--bft-teal);margin-bottom:5px}
+  .ex-note-text{font-size:14px;line-height:1.55;color:var(--text)}
+  .ex-note-text strong{color:#000}
+  .ex-notes-empty{font-size:14px;color:var(--muted);font-style:italic}
+
+  /* FLOOR PLAN */
+  .floorplan-wrap{position:relative}
+  #floorplan{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--border)}
+  .cone-group:hover polygon{opacity:.75;transition:opacity .15s}
+  .cone-tooltip{position:absolute;background:#0D1F2D;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:6px;pointer-events:none;white-space:nowrap;z-index:10;transform:translate(-50%,-110%)}
+  .cone-tooltip.hidden{display:none}
+  .floorplan-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+  /* SEZZ */
+  .sezz-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;position:relative;overflow:hidden}
+  .sezz-box::before{content:'"';position:absolute;top:-10px;left:8px;font-size:80px;color:rgba(0,157,163,.1);font-family:Georgia,serif;line-height:1}
+  .sezz-text{font-size:14px;line-height:1.6;color:var(--text);position:relative;z-index:1}
+  .sz-meta{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+  .sz-heading{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--bft-teal);margin-top:16px;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+  .sz-para{font-size:14px;line-height:1.6;color:var(--text);margin-bottom:8px}
+  .sz-para:last-child{margin-bottom:0}
+
+  .beats-toggle{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;cursor:pointer;user-select:none}
+  .beats-toggle-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--text)}
+  .beats-toggle-chevron{color:var(--muted);font-size:16px;transition:transform .25s ease}
+  .beats-toggle-chevron.open{transform:rotate(90deg)}
+  .beats-body{overflow:hidden;transition:max-height .35s ease,opacity .25s ease;max-height:2000px;opacity:1;margin-top:10px}
+  .beats-body.collapsed{max-height:0;opacity:0;margin-top:0}
+
+  /* VIDEO */
+  .video-card{display:flex;align-items:center;gap:14px;background:var(--hero-bg);border-radius:12px;padding:16px;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
+  .video-card:active{border-color:var(--bft-teal)}
+  .video-play{width:52px;height:52px;background:var(--bft-teal);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .video-play-icon{width:0;height:0;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
+  .video-info{flex:1}
+  .video-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--bft-teal);margin-bottom:4px}
+  .video-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;color:#fff;line-height:1.2}
+  .video-cta{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px}
+
+  /* ZONE SNAPSHOT SUMMARY */
+  .zone-snapshot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .zs-card{background:var(--bft-teal-light);border:1.5px solid var(--bft-teal);border-radius:10px;padding:10px 12px;text-align:center}
+  .zs-value{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:var(--bft-teal);line-height:1}
+  .zs-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:2px}
+  .zs-screen-list{display:flex;flex-direction:column;gap:8px}
+  .zs-screen-row{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+  .zs-screen-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--bft-teal);margin-bottom:3px}
+  .zs-screen-exercises{font-size:12px;color:var(--muted);line-height:1.5}
+
+  .video-card--sm{margin-top:10px;padding:12px}
+  .video-play--sm{width:40px;height:40px;flex-shrink:0}
+
+  /* MOVEMENT PREP */
+  --prep-bg:#FFF8EC;
+  /* (CSS vars added to :root above) */
+
+  .section--prep{background:#FFFBF2}
+  .section--prep .section-icon{background:#FFF8EC;border-color:#F59E0B}
+  .section--prep .section-title{color:#B45309}
+  .prep-meta-banner{background:#FFF8EC;border:1.5px solid #F59E0B;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .prep-meta-text{font-size:12px;font-weight:600;color:#B45309;line-height:1.4}
+  .prep-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+  .prep-tabs::-webkit-scrollbar{display:none}
+  .prep-tab{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:6px 14px;border-radius:20px;border:1.5px solid #F59E0B;color:#B45309;background:transparent;cursor:pointer;flex-shrink:0;transition:all .2s}
+  .prep-tab.active{background:#B45309;border-color:#B45309;color:#fff}
+  .prep-panel{display:none}
+  .prep-panel.active{display:block}
+  .prep-exercise-list{display:flex;flex-direction:column;gap:6px}
+  .prep-exercise-row{background:#fff;border:1px solid #F59E0B;border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .prep-ex-name{font-size:13px;font-weight:600;color:var(--text);flex:1}
+  .prep-ex-target{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;color:#B45309;white-space:nowrap;background:#FFF8EC;border:1px solid #F59E0B;padding:3px 9px;border-radius:20px}
+
+  /* SESSION DIVIDER */
+  .session-divider{padding:10px 16px;background:var(--hero-bg);display:flex;align-items:center;gap:10px}
+  .session-divider-label{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.5)}
+  .session-divider-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:#fff;flex:1}
+  .session-divider-duration{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:var(--bft-teal)}
+
+  /* FOOTER */
+  .footer{padding:24px 16px;text-align:center;color:var(--muted);font-size:12px;background:var(--bg)}
+  .footer strong{color:var(--bft-teal)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .hero,.one-thing,.section{animation:fadeUp .35s ease forwards}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const HR_STYLES = {
+  lb:  { bg:"#3B82F6", label:"L1" },   /* blue   60-69% */
+  db:  { bg:"#1D4ED8", label:"L2" },   /* indigo 70-79% */
+  pur: { bg:"#6D28D9", label:"L3" },   /* purple 80-89% */
+  org: { bg:"#C2410C", label:"L4" },   /* burnt  90%+   */
+  red: { bg:"#991B1B", label:"L4" }    /* red    90%+   */
+};
+
+function hrBlock(code){
+  const s = HR_STYLES[code] || HR_STYLES.db;
+  return `<div class="hr-block" style="background:${s.bg}">${s.label}</div>`;
+}
+
+function hrSwatchHTML(color, label){
+  return `<div class="hr-swatch" style="background:${color}">${label}</div>`;
+}
+
+function renderSezzSays(text) {
+  const HEADINGS = [
+    'Key Focus', 'Physical Objectives', 'Important Coaching Information',
+    'Screen 1', 'Screen 2', 'Screen 3', 'Screen 4',
+    'Across all screens', 'Across all zones', 'Across all four zones'
+  ];
+  const lines = text.split('\n');
+  let html = '';
+  let firstMeta = true;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    // Session / Progression lines — render as meta header
+    if (line.startsWith('Session:') || line.startsWith('Progression')) {
+      if (firstMeta) {
+        html += `<div class="sz-meta">${line}`;
+        firstMeta = false;
+      } else {
+        html += ` &mdash; ${line}</div>`;
+      }
+    }
+    // Known section headings
+    else if (HEADINGS.some(h => line === h || line.startsWith(h + ' '))) {
+      html += `<div class="sz-heading">${line}</div>`;
+    }
+    // Body paragraph
+    else {
+      html += `<p class="sz-para">${line}</p>`;
+    }
+  }
+  return html;
+}
+
+function render(){
+  const s = SESSION;
+
+  const metaHTML = [
+    {label:"Session",   value:s.sessionNum},
+    {label:"Date",      value:s.date},
+    {label:"Talk Time", value:s.talkTime},
+    {label:"Max",       value:s.maxMembers}
+  ].map(m=>`
+    <div class="meta-item">
+      <div class="meta-label">${m.label}</div>
+      <div class="meta-value">${m.value}</div>
+    </div>`).join('');
+
+  const beatsHTML = s.beats.map((b,i)=>`
+    <div class="beat">
+      <div class="beat-num">${i+1}</div>
+      <div class="beat-tag">${b.tag}</div>
+      <div class="beat-text">${b.text}</div>
+    </div>`).join('');
+
+  /* Movement Prep — builds HTML only if SESSION.movementPrep is set */
+  const movementPrepHTML = (() => {
+    const mp = s.movementPrep;
+    if (!mp) return '';
+    const prepTabsHTML = mp.screens.map((sc,i)=>
+      `<button class="prep-tab${i===0?' active':''}" onclick="switchPrep(this,'p${i}')">${sc.label}</button>`
+    ).join('');
+    const prepPanelsHTML = mp.screens.map((sc,i)=>`
+      <div class="prep-panel${i===0?' active':''}" id="p${i}">
+        <div class="prep-exercise-list">
+          ${sc.exercises.map(ex=>`
+            <div class="prep-exercise-row">
+              <div class="prep-ex-name">${ex.name}</div>
+              <div class="prep-ex-target">${ex.target}</div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('');
+    const prepVideoHTML = (mp.video && mp.video.url)
+      ? `<a class="video-card video-card--sm" href="${mp.video.url}" target="_blank" rel="noopener" style="margin-bottom:14px">
+          <div class="video-play video-play--sm"><div class="video-play-icon"></div></div>
+          <div class="video-info">
+            <div class="video-label">Movement Prep Recording</div>
+            <div class="video-title">${mp.video.title}</div>
+            <div class="video-cta">Tap to open in Google Drive</div>
+          </div>
+        </a>`
+      : '';
+    return `
+      <div class="session-divider">
+        <div class="session-divider-label">Session 1</div>
+        <div class="session-divider-title">Movement Prep</div>
+        <div class="session-divider-duration">${mp.duration}</div>
+      </div>
+      <div class="section section--prep">
+        <div class="section-header" onclick="toggleSection(this)">
+          <div class="section-icon">🔆</div>
+          <div class="section-title">Movement Prep Screens</div>
+          <div class="chevron">›</div>
+        </div>
+        <div class="section-body">
+          <div class="prep-meta-banner">
+            <div style="font-size:18px">⏱️</div>
+            <div class="prep-meta-text">${mp.note}</div>
+          </div>
+          <div class="prep-tabs">${prepTabsHTML}</div>
+          ${prepPanelsHTML}
+          ${prepVideoHTML}
+        </div>
+      </div>
+      <div class="session-divider">
+        <div class="session-divider-label">Session 2</div>
+        <div class="session-divider-title">Main Workout</div>
+        <div class="session-divider-duration"></div>
+      </div>`;
+  })();
+
+  const timingHTML = `<div class="timing-groups">${s.timing.map(g=>`
+    <div>
+      <div class="timing-group-header">
+        <span class="timing-group-label">${g.group}</span>
+        ${g.format ? `<span class="timing-format-badge timing-format-badge--${g.format.toLowerCase()}">${g.format}</span>` : ''}
+      </div>
+      <div class="timing-strip">${g.chips.map(t=>`
+        <div class="timing-chip">
+          <div class="tc-label">${t.label}</div>
+          <div class="tc-value">${t.value}</div>
+          <div class="tc-sub">${t.sub}</div>
+        </div>`).join('')}
+      </div>
+    </div>`).join('')}
+  </div>`;
+
+  const hrLegendHTML = s.hrLegend.map(h=>`
+    <div class="hr-legend-item">
+      <div class="hr-swatch" style="background:${h.color}">${h.abbr}</div>
+      <div>
+        <div class="hr-legend-label">${h.label}</div>
+        <div class="hr-legend-pct">${h.pct}</div>
+      </div>
+    </div>`).join('');
+
+  const tabsHTML = s.screens.map((sc,i)=>
+    `<button class="zone-tab${i===0?' active':''}" onclick="switchZone(this,'z${i}')">${sc.label}</button>`
+  ).join('');
+
+  const panelsHTML = s.screens.map((sc,i)=>{
+    const rec = (s.screenRecordings && s.screenRecordings[i] && s.screenRecordings[i].url)
+      ? `<a class="video-card video-card--sm" href="${s.screenRecordings[i].url}" target="_blank" rel="noopener">
+          <div class="video-play video-play--sm"><div class="video-play-icon"></div></div>
+          <div class="video-info">
+            <div class="video-label">Screen Recording</div>
+            <div class="video-title">${s.screenRecordings[i].label}</div>
+            <div class="video-cta">Tap to open in Google Drive</div>
+          </div>
+        </a>`
+      : '';
+    const screenNotes = s.exerciseNotes.filter(e =>
+      sc.exercises.some(ex => ex.name.toLowerCase().includes(e.name.toLowerCase()) ||
+                               e.name.toLowerCase().includes(ex.name.split(' ')[0].toLowerCase()))
+    );
+    const notesHTML = screenNotes.length > 0
+      ? `<div class="ex-notes-subheader">Exercise Notes</div>
+         <div class="ex-notes-list" style="margin-top:8px">${screenNotes.map(e=>`
+          <div class="ex-note-card">
+            <div class="ex-note-name">${e.name}</div>
+            <div class="ex-note-text">${e.note}</div>
+          </div>`).join('')}</div>`
+      : '';
+    const watchItemsHTML = s.watchFor.map(w=>`
+      <div class="watch-box">
+        <div class="watch-icon">⚠️</div>
+        <div>
+          <div class="watch-title">${w.title}</div>
+          <div class="watch-text">${w.text}</div>
+        </div>
+      </div>`).join('');
+    const watchToggle = `
+      <div class="beats-toggle" onclick="toggleBeats(this)">
+        <span class="beats-toggle-label">👀 Watch For This</span>
+        <span class="beats-toggle-chevron">›</span>
+      </div>
+      <div class="beats-body collapsed">${watchItemsHTML}</div>`;
+    return `
+    <div class="zone-panel${i===0?' active':''}" id="z${i}">
+      ${sc.note ? `<div class="screen-note">${sc.note}</div>` : ''}
+      <div class="exercise-list">
+        ${sc.exercises.map(ex=>`
+          <div class="exercise-row">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-hr-blocks">${ex.sets.map(hrBlock).join('')}</div>
+          </div>`).join('')}
+      </div>
+      ${rec}
+      ${notesHTML}
+      ${watchToggle}
+    </div>`;
+  }).join('');
+
+  const watchHTML = s.watchFor.map(w=>`
+    <div class="watch-box">
+      <div class="watch-icon">⚠️</div>
+      <div>
+        <div class="watch-title">${w.title}</div>
+        <div class="watch-text">${w.text}</div>
+      </div>
+    </div>`).join('');
+
+  const zoningHTML = `
+    <div class="zoning-block">
+      <div class="zoning-card">
+        <div class="zoning-card-label">General</div>
+        <div class="zoning-card-text">${s.zoningAndPairing.general}</div>
+      </div>
+      <div class="zoning-card">
+        <div class="zoning-card-label">Prospect Considerations</div>
+        <div class="zoning-card-text">${s.zoningAndPairing.prospect}</div>
+      </div>
+      <div class="zoning-card zoning-card--prospect">
+        <div class="zoning-card-label">Prospect Angle</div>
+        <div class="prospect-script">${s.prospectScript}</div>
+      </div>
+    </div>`;
+
+  const exNotesHTML = s.exerciseNotes.length > 0
+    ? `<div class="ex-notes-list">${s.exerciseNotes.map(e=>`
+        <div class="ex-note-card">
+          <div class="ex-note-name">${e.name}</div>
+          <div class="ex-note-text">${e.note}</div>
+        </div>`).join('')}</div>`
+    : `<div class="ex-notes-empty">No exercise notes for this session.</div>`;
+
+  document.getElementById('app').innerHTML = `
+    <div class="header">
+      <div class="header-bar">
+        <div class="bft-logo">BFT</div>
+        <div class="session-pill">Coach Brief</div>
+        <div class="read-time">~2 min read</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-bg">PUMP</div>
+      <div class="class-type-tag"><span></span> ${s.classType}</div>
+      <h1>${s.title}<br><em>${s.progression}</em></h1>
+      <div class="session-meta">${metaHTML}</div>
+    </div>
+
+    <div class="one-thing">
+      <div class="ot-icon">🎯</div>
+      <div>
+        <div class="ot-label">Key Focus</div>
+        <div class="ot-text">${s.oneThing}</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon">▶️</div>
+        <div class="section-title">Talk Time</div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="section-body">
+        <a class="video-card" href="${s.video.url}" target="_blank" rel="noopener">
+          <div class="video-play"><div class="video-play-icon"></div></div>
+          <div class="video-info">
+            <div class="video-label">Coach Walkthrough</div>
+            <div class="video-title">${s.video.title}</div>
+            <div class="video-cta">Tap to open in Google Drive</div>
+          </div>
+        </a>
+        <div class="beats-toggle" onclick="toggleBeats(this)">
+          <span class="beats-toggle-label">Talk Time Beats</span>
+          <span class="beats-toggle-chevron">›</span>
+        </div>
+        <div class="beats-body collapsed">
+          <div class="beats-list">${beatsHTML}</div>
+        </div>
+      </div>
+    </div>
+
+    ${movementPrepHTML}
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon">⚡</div>
+        <div class="section-title">Session Details</div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="section-body">
+
+        <!-- Zone Snapshot — expanded by default -->
+        <div class="sub-section">
+          <div class="sub-section-header" onclick="toggleSub(this)">
+            <div class="sub-section-title">🗺️ Zone Snapshot</div>
+            <div class="sub-chevron">›</div>
+          </div>
+          <div class="sub-body">
+            <div class="zone-snapshot-grid">
+              <div class="zs-card">
+                <div class="zs-value">${s.screens.length}</div>
+                <div class="zs-label">Zones</div>
+              </div>
+              <div class="zs-card">
+                <div class="zs-value">${s.screens.reduce((t,sc)=>t+sc.exercises.length,0)}</div>
+                <div class="zs-label">Total Exercises</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timing — expanded by default -->
+        <div class="sub-section">
+          <div class="sub-section-header" onclick="toggleSub(this)">
+            <div class="sub-section-title">⏱️ Timing</div>
+            <div class="sub-chevron">›</div>
+          </div>
+          <div class="sub-body">
+            ${timingHTML}
+          </div>
+        </div>
+
+        <!-- Exercise Details — expanded by default -->
+        <div class="sub-section">
+          <div class="sub-section-header" onclick="toggleSub(this)">
+            <div class="sub-section-title">🏋️ Exercise Details</div>
+            <div class="sub-chevron">›</div>
+          </div>
+          <div class="sub-body">
+            <div class="hr-legend">${hrLegendHTML}</div>
+            <div class="zone-tabs">${tabsHTML}</div>
+            ${panelsHTML}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon">🤝</div>
+        <div class="section-title">Zoning and Pairing</div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="section-body">${zoningHTML}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon">📍</div>
+        <div class="section-title">Room Setup</div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="section-body">
+        <div class="floorplan-wrap">
+          <svg id="floorplan" viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- Room outline -->
+            <rect x="2" y="2" width="480" height="210" rx="6" fill="#F0F4F8" stroke="#CBD5E1" stroke-width="1.5"/>
+            <!-- Open floor space left of turf -->
+            <rect x="3" y="3" width="66" height="208" rx="5" fill="#F8FAFC" stroke="none"/>
+            <!-- Turf strip - starts right to leave open floor on left -->
+            <rect x="70" y="8" width="330" height="42" rx="4" fill="#4ADE80" opacity="0.35"/>
+            <rect x="70" y="8" width="330" height="8" rx="3" fill="#94A3B8" opacity="0.5"/>
+            <text x="235" y="22" text-anchor="middle" font-size="8" fill="#475569" font-family="sans-serif" font-weight="600" opacity="0.7">TURF</text>
+            <!-- RIG area -->
+            <rect x="310" y="90" width="130" height="75" rx="6" fill="#7DD3FC" opacity="0.4" stroke="#38BDF8" stroke-width="1"/>
+            <text x="375" y="131" text-anchor="middle" font-size="8" fill="#0369A1" font-family="sans-serif" font-weight="600" opacity="0.8">RIG</text>
+            <!-- Lobby right side -->
+            <rect x="452" y="40" width="28" height="130" rx="3" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="466" y="108" text-anchor="middle" font-size="6" fill="#94A3B8" font-family="sans-serif" transform="rotate(90,466,108)">LOBBY</text>
+
+            <!-- CONES - repositioned to match updated floor layout -->
+            <!-- Screen 1: cones 1-4 -->
+            <!-- 1: DB Sumo Squat - turf left -->
+            <g class="cone-group" onclick="showConeLabel(1)" style="cursor:pointer">
+              <polygon points="82,52 74,72 90,72" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="82" y="69" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">1</text>
+            </g>
+            <!-- 2: BB Goodmorning - open floor far left -->
+            <g class="cone-group" onclick="showConeLabel(2)" style="cursor:pointer">
+              <polygon points="36,115 28,135 44,135" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="36" y="132" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">2</text>
+            </g>
+            <!-- 3: Powerbag Alt Side Lunge - mid-left floor -->
+            <g class="cone-group" onclick="showConeLabel(3)" style="cursor:pointer">
+              <polygon points="130,110 122,130 138,130" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="130" y="127" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">3</text>
+            </g>
+            <!-- 4: Calf Raise Off Step - mid-left lower -->
+            <g class="cone-group" onclick="showConeLabel(4)" style="cursor:pointer">
+              <polygon points="148,150 140,170 156,170" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="148" y="167" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">4</text>
+            </g>
+
+            <!-- Screen 2: cones 5-6 -->
+            <!-- 5: BB Sumo Deadlift - centre floor -->
+            <g class="cone-group" onclick="showConeLabel(5)" style="cursor:pointer">
+              <polygon points="222,118 214,138 230,138" fill="#818CF8" stroke="#6366F1" stroke-width="1"/>
+              <text x="222" y="135" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">5</text>
+            </g>
+            <!-- 6: BB Back Squat - centre-right lower -->
+            <g class="cone-group" onclick="showConeLabel(6)" style="cursor:pointer">
+              <polygon points="358,150 350,170 366,170" fill="#818CF8" stroke="#6366F1" stroke-width="1"/>
+              <text x="358" y="167" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">6</text>
+            </g>
+
+            <!-- Screen 3: cones 7-10 -->
+            <!-- 7: TRX alt Leg Hamstring Curl - far right -->
+            <g class="cone-group" onclick="showConeLabel(7)" style="cursor:pointer">
+              <polygon points="446,80 438,100 454,100" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="446" y="97" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">7</text>
+            </g>
+            <!-- 8: DB Bench Step Up - turf right -->
+            <g class="cone-group" onclick="showConeLabel(8)" style="cursor:pointer">
+              <polygon points="385,52 377,72 393,72" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="385" y="69" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">8</text>
+            </g>
+            <!-- 9: KB Deadlift - turf centre -->
+            <g class="cone-group" onclick="showConeLabel(9)" style="cursor:pointer">
+              <polygon points="236,52 228,72 244,72" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="236" y="69" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">9</text>
+            </g>
+            <!-- 10: Plate Curtsy Squat - RIG area -->
+            <g class="cone-group" onclick="showConeLabel(10)" style="cursor:pointer">
+              <polygon points="330,108 322,128 338,128" fill="#06B6D4" stroke="#0891B2" stroke-width="1"/>
+              <text x="330" y="125" text-anchor="middle" font-size="8" fill="white" font-weight="800" font-family="sans-serif">10</text>
+            </g>
+          </svg>
+
+          <!-- Tooltip -->
+          <div id="cone-tooltip" class="cone-tooltip hidden"></div>
+
+          <!-- Legend -->
+          <div class="floorplan-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#06B6D4"></span>Screens 1 &amp; 3 — Individual</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#818CF8"></span>Screen 2 — Paired</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon">💬</div>
+        <div class="section-title">Sezz Says</div>
+        <div class="chevron">›</div>
+      </div>
+      <div class="section-body">
+        <div class="sezz-box">
+          <div class="sezz-text">${renderSezzSays(s.sezzSays)}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>BFT Coach Brief</strong> · ${s.sessionNum} · ${s.progression}<br>
+      PB Block · ${s.date}
+    </div>
+  `;
+}
+
+function toggleSection(header){
+  const body=header.nextElementSibling;
+  const chevron=header.querySelector('.chevron');
+  body.classList.toggle('collapsed');
+  chevron.classList.toggle('collapsed');
+}
+
+const CONE_DATA = {
+  1:  { screen: "Screen 1", exercise: "DB Sumo Squat ↑↓" },
+  2:  { screen: "Screen 1", exercise: "BB Goodmorning ↓" },
+  3:  { screen: "Screen 1", exercise: "Powerbag Alt Side Lunge" },
+  4:  { screen: "Screen 1", exercise: "Calf Raise Off Step" },
+  5:  { screen: "Screen 2 · Paired", exercise: "BB Sumo Deadlift ↑↓" },
+  6:  { screen: "Screen 2 · Paired", exercise: "BB Back Squat ↑↓" },
+  7:  { screen: "Screen 3", exercise: "TRX alt Leg Hamstring Curl" },
+  8:  { screen: "Screen 3", exercise: "DB Bench Step Up alt Legs" },
+  9:  { screen: "Screen 3", exercise: "KB Deadlift ↑↓" },
+  10: { screen: "Screen 3", exercise: "Plate Curtsy Squat" },
+};
+
+function showConeLabel(num) {
+  const tooltip = document.getElementById('cone-tooltip');
+  const svg = document.getElementById('floorplan');
+  const cone = svg.querySelectorAll('.cone-group')[num - 1];
+  const poly = cone.querySelector('polygon');
+  const pts = poly.getAttribute('points').split(' ').map(p => p.split(',').map(Number));
+  const tipX = pts[0][0]; const tipY = pts[0][1];
+  const svgRect = svg.getBoundingClientRect();
+  const vb = svg.viewBox.baseVal;
+  const scaleX = svgRect.width / vb.width;
+  const scaleY = svgRect.height / vb.height;
+  const wrap = svg.parentElement;
+  const wrapRect = wrap.getBoundingClientRect();
+  const x = (tipX * scaleX) + (svgRect.left - wrapRect.left);
+  const y = (tipY * scaleY) + (svgRect.top - wrapRect.top);
+  const d = CONE_DATA[num];
+  tooltip.innerHTML = `<span style="opacity:.7;font-size:10px">${d.screen}</span><br>${d.exercise}`;
+  tooltip.style.left = x + 'px';
+  tooltip.style.top = y + 'px';
+  tooltip.classList.remove('hidden');
+  clearTimeout(tooltip._t);
+  tooltip._t = setTimeout(() => tooltip.classList.add('hidden'), 2800);
+}
+
+function toggleSub(header){
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.sub-chevron');
+  body.classList.toggle('collapsed');
+  chevron.classList.toggle('collapsed');
+}
+
+function toggleBeats(toggle){
+  const body = toggle.nextElementSibling;
+  const chevron = toggle.querySelector('.beats-toggle-chevron');
+  body.classList.toggle('collapsed');
+  chevron.classList.toggle('open');
+}
+
+function switchPrep(tab,panelId){
+  tab.closest('.section-body').querySelectorAll('.prep-tab').forEach(t=>t.classList.remove('active'));
+  tab.closest('.section-body').querySelectorAll('.prep-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+function switchZone(tab,zoneId){
+  tab.closest('.section-body').querySelectorAll('.zone-tab').forEach(t=>t.classList.remove('active'));
+  tab.closest('.section-body').querySelectorAll('.zone-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(zoneId).classList.add('active');
+}
+
+render();
+</script>
+</body>
+</html>
